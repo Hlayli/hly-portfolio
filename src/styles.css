@@ -94,3 +94,33 @@ main{background:var(--body)}.section{padding-block:clamp(28px,5vw,62px);scroll-m
   .tgcta:hover,.tgcta:focus-visible{transform:translateY(-2px)}
   .tgcta:active{transform:translateY(0)}
 }
+
+/* A quiet paper-like pixel texture under the original central layout. */
+body{isolation:isolate}
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 38px);
+  z-index:-1;
+  pointer-events:none;
+  background-color:var(--body);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath d='M1 3h1v1H1zM2 4h1v1H2zM12 1h1v1h-1zM20 5h1v1h-1zM6 11h1v1H6zM15 13h1v1h-1zM16 14h1v1h-1zM2 19h1v1H2zM11 21h1v1h-1zM23 18h1v1h-1z' fill='%23ddd8ed' fill-opacity='.043'/%3E%3Cpath d='M6 1h1v1H6zM8 2h1v1H8zM17 3h1v1h-1zM3 8h1v1H3zM10 7h1v1h-1zM20 11h1v1h-1zM21 12h1v1h-1zM8 16h1v1H8zM18 20h1v1h-1zM5 23h1v1H5z' fill='%23000000' fill-opacity='.16'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 18% 12%,#1d1c25 0%,transparent 57%),
+    radial-gradient(ellipse at 84% 82%,#1b1922 0%,transparent 54%),
+    linear-gradient(150deg,#15151b,#101014 58%,#14141a);
+  background-size:24px 24px,100% 100%,100% 100%,100% 100%;
+}
+.nav,main,.footer{background:transparent}
+@media(max-width:520px){body::before{width:calc(100% - 32px)}}
+@media(max-width:360px){body::before{width:calc(100% - 26px)}}
+@media(min-width:761px){
+  body::before{width:calc(min(1280px,100% - clamp(32px,5vw,88px)) + 24px)}
+}
+@media(min-width:1440px){
+  body::before{width:calc(clamp(1280px,82vw,1560px) + 24px)}
+}
