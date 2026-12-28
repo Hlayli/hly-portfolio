@@ -26,3 +26,28 @@ main{background:var(--body)}.section{padding-block:clamp(28px,5vw,62px);scroll-m
 @media(min-width:761px){body{min-height:100vh;background:linear-gradient(var(--body),var(--body)) center top/calc(min(1280px,100% - clamp(32px,5vw,88px)) + 24px) 100% no-repeat,radial-gradient(circle,#292831 .7px,transparent .9px) 0 0/14px 14px,var(--body)}}
 
 @media(min-width:980px){.projects:has(>.project:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Wide-screen scale: preserve the side pattern and the approved smaller layouts. */
+@media(min-width:1440px){
+  .wrap{width:clamp(1280px,82vw,1560px)}
+  body{background-size:calc(clamp(1280px,82vw,1560px) + 24px) 100%,14px 14px,auto}
+  .navlinks,.header-contact{font-size:clamp(14px,.86vw,16px)}
+  .brand span{font-size:clamp(29px,1.78vw,34px)}
+  .about{padding-top:54px;padding-bottom:32px}
+  .section-marker{font-size:clamp(12px,.7vw,13px)}
+  .about .section-line{margin-bottom:23px}
+  .about-layout{gap:clamp(65px,4.1vw,78px)}
+  .about-copy h1{font-size:clamp(76px,4.5vw,86px)}
+  .intro-row{grid-template-columns:clamp(154px,9.9vw,190px) minmax(0,1fr);gap:clamp(22px,1.5vw,28px)}
+  .portrait{max-width:195px}.portrait-top{font-size:11px}.portrait-footer{font-size:10px}
+  .lead{font-size:clamp(35px,2.14vw,40px);max-width:28ch}
+  .intro{font-size:clamp(16px,.99vw,18px);max-width:60ch;line-height:1.6;margin-top:18px}
+  .about-actions{margin-top:22px}.primary,.outline,.text-link,.brief-secondary{font-size:clamp(14px,.86vw,16px)}
+  .skills{padding:24px 22px 18px}.skills-title h2{font-size:clamp(19px,1.2vw,23px)}.skills-title span{font-size:clamp(12px,.79vw,15px)}
+  .skill-column{gap:22px}.skill-column li{font-size:clamp(13px,.86vw,16px)}
+  .skill-icon{width:clamp(66px,4.1vw,78px);height:clamp(64px,4vw,76px)}.skill-icon .glyph{width:clamp(37px,2.35vw,44px);height:clamp(37px,2.35vw,44px)}
+  .work{padding-top:24px}h2{font-size:clamp(45px,2.7vw,51px)}
+  .project-body h3{font-size:clamp(28px,1.65vw,32px)}.project-desc,.service p,.contact p{font-size:clamp(16px,.99vw,18px)}
+  .project-meta{font-size:12px}.work-hint{font-size:14px}.service h3{font-size:22px}
+  .shelf-stage{height:clamp(220px,13vw,245px)}.shelf-stage .project-art{width:min(100%,214px);height:clamp(179px,10.7vw,202px)}
+}
