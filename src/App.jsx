@@ -25,12 +25,12 @@ function Header() {
 function Footer(){return <footer className="wrap footer"><a className="brand foot-brand" href="./" aria-label="Hly, главная"><span>Hly<span className="accent">.</span></span></a><span>Веб-разработка / Портфолио</span></footer>;}
 
 function Glyph({kind}) {
- const colors={react:'#a7bdb5',html:'#d18d79',css:'#92a9d8',js:'#dccb84',node:'#9bb995',telegram:'#9cbcd9',bot:'#9cbcd9',site:'#d3a1ad',host:'#b8baac',mail:'#c7a3ad'};
- const c=colors[kind]||'#c4b4ac';
+ const colors={react:'#b1b2df',html:'#d18d79',css:'#92a9d8',js:'#dccb84',node:'#9bb995',telegram:'#9cbcd9',bot:'#9cbcd9',site:'#aaa0df',host:'#b8baac',mail:'#b5a6e8'};
+ const c=colors[kind]||'#b8b0d8';
  return <svg viewBox="0 0 24 24" className="glyph" shapeRendering="crispEdges" aria-hidden="true">
    {kind==='react'?<>
      <path d="M7 2h5v2h4v3h3v5h-2v5h-3v3H9v-2H5v-4H3V9h2V5h2z" fill="none" stroke={c} strokeWidth="1.5" transform="rotate(45 11 11)"/>
-     <path d="M7 2h5v2h4v3h3v5h-2v5h-3v3H9v-2H5v-4H3V9h2V5h2z" fill="none" stroke={c} strokeWidth="1.5" transform="rotate(-45 11 11)"/><rect x="9" y="9" width="4" height="4" fill="#e0e8de"/>
+     <path d="M7 2h5v2h4v3h3v5h-2v5h-3v3H9v-2H5v-4H3V9h2V5h2z" fill="none" stroke={c} strokeWidth="1.5" transform="rotate(-45 11 11)"/><rect x="9" y="9" width="4" height="4" fill="#dedbf0"/>
    </>:kind==='html'||kind==='css'?<>
      <path d="M3 2h18v12h-2v5h-3v2H8v-2H5v-5H3z" fill={c}/><path d="M12 2h9v12h-2v5h-3v2h-4z" fill="#111116" opacity=".18"/>
      {kind==='html'?<path d="M7 5h11v3H10v2h7v6h-2v2H9v-2H7v-3h3v2h4v-2H7z" fill="#17171c"/>:<path d="M7 5h11v3h-3v2h3v6h-2v2H9v-2H7v-3h3v2h5v-3H9v-2h3V8H7z" fill="#17171c"/>}
@@ -72,7 +72,7 @@ function About() {
  </section>;
 }
 function FileIcon({kind}) {
- const set=kind==='nit'?['#7aafa9','#426d6b','#b1e0d9','#477d76','#213c3c']:kind==='chess'?['#c9b99a','#8c795f','#f4e1bf','#584b42','#2c282b']:kind==='svod'?['#bd9b98','#715957','#f0d7cc','#865f60','#342727']:['#b5ada5','#6a625b','#e6dcd1','#655c55','#2f2925'];
+ const set=kind==='nit'?['#7aafa9','#426d6b','#b1e0d9','#477d76','#213c3c']:kind==='chess'?['#c9b99a','#8c795f','#f4e1bf','#584b42','#2c282b']:kind==='svod'?['#9d9ac3','#555572','#d9d3ed','#56536d','#272634']:['#aeb2c2','#5d6277','#dce0e9','#555969','#272a33'];
  const [paper,edge,highlight,fold,ink]=set;
  return <svg className="file-icon" viewBox="0 0 48 48" shapeRendering="crispEdges" aria-hidden="true">
   <path d="M10 4h21v3h3v3h3v3h3v31h-2v2H10v-2H8V6h2z" fill="#09090c" opacity=".75" transform="translate(1 1)"/>
@@ -83,9 +83,9 @@ function FileIcon({kind}) {
   <path d="M35 14h2v25H9v-2h26z" fill={edge}/>
   <path d="M28 4v8h2v3h7v-2h-2v-2h-2V8h-3V5z" fill={fold}/><path d="M29 5h2v3h3v3h3v1h-6v-2h-2z" fill={highlight}/>
   {kind==='svod'?<>
-   <path d="M11 16h23v17H11z" fill={ink}/><path d="M12 17h21v14H12z" fill="#473433"/>
-   <g fill="#795b57">{[14,18,22,26,30].map(x=><rect key={x} x={x} y="19" width="1" height="10"/>)}</g>
-   <path d="M13 25h3v-4h2v7h3v-9h2v6h3v-3h3v6h2v-3h2" fill="none" stroke="#e9c1bb" strokeWidth="1.5"/>
+   <path d="M11 16h23v17H11z" fill={ink}/><path d="M12 17h21v14H12z" fill="#333345"/>
+   <g fill="#66627e">{[14,18,22,26,30].map(x=><rect key={x} x={x} y="19" width="1" height="10"/>)}</g>
+   <path d="M13 25h3v-4h2v7h3v-9h2v6h3v-3h3v6h2v-3h2" fill="none" stroke="#d3d4ec" strokeWidth="1.5"/>
    <path d="M12 35h5v1h-5zM19 35h3v1h-3zM29 35h2v1h-2zM33 35h1v1h-1z" fill={edge}/>
   </>:kind==='nit'?<>
    <path d="M11 16h23v19H11z" fill={ink}/>
