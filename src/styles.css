@@ -29,7 +29,7 @@ main{background:var(--body)}.section{padding-block:clamp(28px,5vw,62px);scroll-m
 
 /* Wide-screen scale: preserve the side pattern and the approved smaller layouts. */
 @media(min-width:1440px){
-  .wrap{width:clamp(1280px,82vw,1560px)}
+  .wrap{width:calc(clamp(1280px,82vw,1560px) - 44px)}
   body{background-size:calc(clamp(1280px,82vw,1560px) + 24px) 100%,14px 14px,auto}
   .navlinks,.header-contact{font-size:clamp(14px,.86vw,16px)}
   .brand span{font-size:clamp(29px,1.78vw,34px)}
