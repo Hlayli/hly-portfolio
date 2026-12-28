@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 import projects from './projects.json';
+import AmbientDots from './AmbientDots.jsx';
 
 const TELEGRAM='https://t.me/HlayliWork';
 const list=value=>Array.isArray(value)?value:[];
@@ -147,6 +148,18 @@ const SERVICES=[
 ];
 function Portfolio(){
  const [modal,setModal]=useState(null);
+ useEffect(()=>{
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    if(!entry.isIntersecting) continue;
+    entry.target.classList.add('motion-revealed');
+    observer.unobserve(entry.target);
+   }
+  },{threshold:0.12});
+  document.querySelectorAll('.servicegrid,.contact').forEach(section=>observer.observe(section));
+  return ()=>observer.disconnect();
+ },[]);
  function openProject(project,opener){setModal({kind:'project',project,opener});}
  return <>
  <About/>
@@ -168,4 +181,4 @@ function Portfolio(){
 }
 
 
-export default function App(){return <><Header/><main id="main" className="wrap"><Portfolio/></main><Footer/></>;}
+export default function App(){return <><AmbientDots/><Header/><main id="main" className="wrap"><Portfolio/></main><Footer/></>;}
