@@ -17,7 +17,7 @@ function safeUrl(value, asset=false) {
 }
 function Header() {
  return <><a className="skip" href="#main">К содержимому</a><header className="wrap nav">
-   <a className="brand" href="./" aria-label="Hly, главная"><svg aria-hidden="true" viewBox="0 0 24 24" shapeRendering="crispEdges"><path d="M2 2h4v8h8V2h4v20h-4v-8H6v8H2z" fill="currentColor"/><path d="M20 18h4v4h-4z" fill="#aaa0df"/></svg><span>Hly</span></a>
+   <a className="brand" href="./" aria-label="Hly, главная"><span>Hly<span className="accent">.</span></span></a>
    <nav className="navlinks" aria-label="Разделы"><a href="#about">Обо мне</a><a href="#work">Проекты</a><a href="#services">Услуги</a><a href="#contact">Контакты</a></nav>
    <a className="header-contact" href={TELEGRAM} target="_blank" rel="noopener noreferrer"><Glyph kind="telegram"/> Telegram</a>
  </header></>;
