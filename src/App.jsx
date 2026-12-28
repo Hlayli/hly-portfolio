@@ -15,22 +15,35 @@ function safeUrl(value, asset=false) {
     return /^https?:$/.test(url.protocol)?url.href:null;
   } catch {return null;}
 }
+const names={lavender:'Фиолетовая',rose:'Розовая'};
+function ThemeSwitch(){
+ const [theme,setTheme]=useState(()=>document.documentElement.dataset.theme==='rose'?'rose':'lavender');
+ const next=theme==='rose'?'lavender':'rose';
+ function toggle(){
+   document.documentElement.dataset.theme=next;
+   setTheme(next);
+   try{localStorage.setItem('hly-portfolio-theme',next);}catch{/* The switch still works for this visit. */}
+ }
+ return <button className="theme-toggle" type="button" onClick={toggle} aria-label={'Тема: '+names[theme]+'. Включить: '+names[next]}>
+  <span className="theme-swatch" aria-hidden="true"/>Тема: {names[theme]}
+ </button>;
+}
 function Header() {
  return <><a className="skip" href="#main">К содержимому</a><header className="wrap nav">
    <a className="brand" href="./" aria-label="Hly, главная"><span>Hly<span className="accent">.</span></span></a>
    <nav className="navlinks" aria-label="Разделы"><a href="#about">Обо мне</a><a href="#work">Проекты</a><a href="#services">Услуги</a><a href="#contact">Контакты</a></nav>
-   <a className="header-contact" href={TELEGRAM} target="_blank" rel="noopener noreferrer"><Glyph kind="telegram"/> Telegram</a>
+   <div className="header-actions"><ThemeSwitch/><a className="header-contact" href={TELEGRAM} target="_blank" rel="noopener noreferrer"><Glyph kind="telegram"/> Telegram</a></div>
  </header></>;
 }
 function Footer(){return <footer className="wrap footer"><a className="brand foot-brand" href="./" aria-label="Hly, главная"><span>Hly<span className="accent">.</span></span></a><span>Веб-разработка / Портфолио</span></footer>;}
 
 function Glyph({kind}) {
- const colors={react:'#b1b2df',html:'#d18d79',css:'#92a9d8',js:'#dccb84',node:'#9bb995',telegram:'#9cbcd9',bot:'#9cbcd9',site:'#aaa0df',host:'#b8baac',mail:'#b5a6e8'};
- const c=colors[kind]||'#b8b0d8';
+ const colors={react:'var(--tone-glyph-react, #b1b2df)',html:'#d18d79',css:'#92a9d8',js:'#dccb84',node:'#9bb995',telegram:'#9cbcd9',bot:'#9cbcd9',site:'var(--tone-glyph-site, #aaa0df)',host:'#b8baac',mail:'var(--tone-glyph-mail, #b5a6e8)'};
+ const c=colors[kind]||'var(--tone-glyph-default, #b8b0d8)';
  return <svg viewBox="0 0 24 24" className="glyph" shapeRendering="crispEdges" aria-hidden="true">
    {kind==='react'?<>
      <path d="M7 2h5v2h4v3h3v5h-2v5h-3v3H9v-2H5v-4H3V9h2V5h2z" fill="none" stroke={c} strokeWidth="1.5" transform="rotate(45 11 11)"/>
-     <path d="M7 2h5v2h4v3h3v5h-2v5h-3v3H9v-2H5v-4H3V9h2V5h2z" fill="none" stroke={c} strokeWidth="1.5" transform="rotate(-45 11 11)"/><rect x="9" y="9" width="4" height="4" fill="#dedbf0"/>
+     <path d="M7 2h5v2h4v3h3v5h-2v5h-3v3H9v-2H5v-4H3V9h2V5h2z" fill="none" stroke={c} strokeWidth="1.5" transform="rotate(-45 11 11)"/><rect x="9" y="9" width="4" height="4" fill="var(--tone-glyph-react-core, #dedbf0)"/>
    </>:kind==='html'||kind==='css'?<>
      <path d="M3 2h18v12h-2v5h-3v2H8v-2H5v-5H3z" fill={c}/><path d="M12 2h9v12h-2v5h-3v2h-4z" fill="#111116" opacity=".18"/>
      {kind==='html'?<path d="M7 5h11v3H10v2h7v6h-2v2H9v-2H7v-3h3v2h4v-2H7z" fill="#17171c"/>:<path d="M7 5h11v3h-3v2h3v6h-2v2H9v-2H7v-3h3v2h5v-3H9v-2h3V8H7z" fill="#17171c"/>}
@@ -72,7 +85,7 @@ function About() {
  </section>;
 }
 function FileIcon({kind}) {
- const set=kind==='nit'?['#7aafa9','#426d6b','#b1e0d9','#477d76','#213c3c']:kind==='chess'?['#c9b99a','#8c795f','#f4e1bf','#584b42','#2c282b']:kind==='svod'?['#9d9ac3','#555572','#d9d3ed','#56536d','#272634']:['#aeb2c2','#5d6277','#dce0e9','#555969','#272a33'];
+ const set=kind==='nit'?['#7aafa9','#426d6b','#b1e0d9','#477d76','#213c3c']:kind==='chess'?['#c9b99a','#8c795f','#f4e1bf','#584b42','#2c282b']:kind==='svod'?['var(--tone-svod-paper, #9d9ac3)','var(--tone-svod-edge, #555572)','var(--tone-svod-highlight, #d9d3ed)','var(--tone-svod-fold, #56536d)','var(--tone-svod-ink, #272634)']:['var(--tone-file-paper, #aeb2c2)','var(--tone-file-edge, #5d6277)','var(--tone-file-highlight, #dce0e9)','var(--tone-file-fold, #555969)','var(--tone-file-ink, #272a33)'];
  const [paper,edge,highlight,fold,ink]=set;
  return <svg className="file-icon" viewBox="0 0 48 48" shapeRendering="crispEdges" aria-hidden="true">
   <path d="M10 4h21v3h3v3h3v3h3v31h-2v2H10v-2H8V6h2z" fill="#09090c" opacity=".75" transform="translate(1 1)"/>
@@ -83,9 +96,9 @@ function FileIcon({kind}) {
   <path d="M35 14h2v25H9v-2h26z" fill={edge}/>
   <path d="M28 4v8h2v3h7v-2h-2v-2h-2V8h-3V5z" fill={fold}/><path d="M29 5h2v3h3v3h3v1h-6v-2h-2z" fill={highlight}/>
   {kind==='svod'?<>
-   <path d="M11 16h23v17H11z" fill={ink}/><path d="M12 17h21v14H12z" fill="#333345"/>
-   <g fill="#66627e">{[14,18,22,26,30].map(x=><rect key={x} x={x} y="19" width="1" height="10"/>)}</g>
-   <path d="M13 25h3v-4h2v7h3v-9h2v6h3v-3h3v6h2v-3h2" fill="none" stroke="#d3d4ec" strokeWidth="1.5"/>
+   <path d="M11 16h23v17H11z" fill={ink}/><path d="M12 17h21v14H12z" fill="var(--tone-svod-screen, #333345)"/>
+   <g fill="var(--tone-svod-grid, #66627e)">{[14,18,22,26,30].map(x=><rect key={x} x={x} y="19" width="1" height="10"/>)}</g>
+   <path d="M13 25h3v-4h2v7h3v-9h2v6h3v-3h3v6h2v-3h2" fill="none" stroke="var(--tone-svod-plot, #d3d4ec)" strokeWidth="1.5"/>
    <path d="M12 35h5v1h-5zM19 35h3v1h-3zM29 35h2v1h-2zM33 35h1v1h-1z" fill={edge}/>
   </>:kind==='nit'?<>
    <path d="M11 16h23v19H11z" fill={ink}/>
