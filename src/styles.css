@@ -116,8 +116,10 @@ body::before{
   background-size:24px 24px,100% 100%,100% 100%,100% 100%;
 }
 .nav,main,.footer{background:transparent}
-@media(max-width:520px){body::before{width:calc(100% - 32px)}}
-@media(max-width:360px){body::before{width:calc(100% - 26px)}}
+/* Mobile: extend the central surface beyond .wrap, leaving narrow dotted edges. */
+@media(max-width:760px){body::before{width:calc(100% - 14px)}}
+@media(max-width:520px){body::before{width:calc(100% - 12px)}}
+@media(max-width:360px){body::before{width:calc(100% - 10px)}}
 @media(min-width:761px){
   body::before{width:calc(min(1280px,100% - clamp(32px,5vw,88px)) + 24px)}
 }
